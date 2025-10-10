@@ -41,7 +41,7 @@ public class VSmartcardHandler
 	@Execute
 	public void execute()
 	{
-		BasicLogger.log("VSmartcard interface selected", LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.VSMARTCARD_TAG_ID));
+		BasicLogger.log("VSmartcard interface menu entry toggled", LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.VSMARTCARD_TAG_ID));
 		// ID of part as defined in fragment.e4xmi application model
 		MPart readerPart = partService.findPart("de.persosim.driver.connector.ui.parts.reader");
 		if (readerPart.getObject() instanceof ReaderPart mPart) {
