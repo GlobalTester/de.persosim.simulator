@@ -20,6 +20,7 @@ Require-Bundle:
  org.eclipse.jface,
  de.persosim.lib.qrcodegen,
  org.globaltester.clverify,
+ org.globaltester.chameleonmini,
  org.eclipse.ui
 Bundle-Vendor: secunet Security Networks AG
 Bundle-RequiredExecutionEnvironment: JavaSE-17

@@ -13,6 +13,7 @@ public final class PersoSimLogTags
 	public static final String VSMARTCARD_TAG_ID = "VSmartcard";
 	public static final String REMOTE_IFD_TAG_ID = "Remote IFD";
 	public static final String CLVERIFYA_TAG_ID = "CLVerifyA";
+	public static final String CHAMELEON_MINI_TAG_ID = "Chameleon Mini";
 	public static final String COMMAND_PROCESSOR_TAG_ID = "Cmd Processor";
 	public static final String PROTOCOL_TAG_ID = "Protocol";
 
@@ -27,6 +28,7 @@ public final class PersoSimLogTags
 		tags.add(VSMARTCARD_TAG_ID);
 		tags.add(REMOTE_IFD_TAG_ID);
 		tags.add(CLVERIFYA_TAG_ID);
+		tags.add(CHAMELEON_MINI_TAG_ID);
 		tags.add(COMMAND_PROCESSOR_TAG_ID);
 		tags.add(PROTOCOL_TAG_ID);
 		TAGS = Collections.unmodifiableList(tags);
