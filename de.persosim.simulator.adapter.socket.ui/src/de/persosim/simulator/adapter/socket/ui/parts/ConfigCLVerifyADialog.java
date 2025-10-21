@@ -136,7 +136,7 @@ public class ConfigCLVerifyADialog extends Dialog {
 		radioModulationTypeB.addSelectionListener(listenerModulationType);
 
 		Group radioGroupSpeed = new Group(container, SWT.NONE);
-		radioGroupSpeed.setText("Modulation type");
+		radioGroupSpeed.setText("Maximum bit rate PICC -> PCD");
 		radioGroupSpeed.setLayout(new GridLayout(1, false));
 		radioGroupModulationType.setLayoutData(new GridData(SWT.FILL, SWT.TOP, true, false));
 
