@@ -193,7 +193,13 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 			chameleonMiniSimulatorSocket.start();
 		}
 
-		chameleonMiniSerialHandler = new SerialHandler("COM9");
+		String comPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, null, true);
+		if (comPort == null) {
+			BasicLogger.log("COM port not found in preferences. Please configure Chameleon Mini Interface!", LogLevel.ERROR,
+					new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+			return;
+		}
+		chameleonMiniSerialHandler = new SerialHandler(comPort);
 		chameleonMiniSerialHandler.open();
 	}
 
