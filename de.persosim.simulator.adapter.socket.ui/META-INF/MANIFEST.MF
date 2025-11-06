@@ -18,13 +18,15 @@ Require-Bundle:
  org.globaltester.simulator,
  de.persosim.simulator.adapter.socket,
  org.eclipse.jface,
+ org.eclipse.ui,
  de.persosim.lib.qrcodegen,
  org.globaltester.clverify,
  org.globaltester.chameleonmini,
- org.eclipse.ui
+ com.fazecast.jSerialComm
 Bundle-Vendor: secunet Security Networks AG
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-ActivationPolicy: lazy
 Bundle-Activator: de.persosim.simulator.adapter.socket.ui.Activator
 Automatic-Module-Name: de.persosim.remoteifd.ui
-Export-Package: de.persosim.simulator.adapter.socket.ui.vsmartcard
+Export-Package: de.persosim.simulator.adapter.socket.ui.chameleonmini,
+ de.persosim.simulator.adapter.socket.ui.vsmartcard

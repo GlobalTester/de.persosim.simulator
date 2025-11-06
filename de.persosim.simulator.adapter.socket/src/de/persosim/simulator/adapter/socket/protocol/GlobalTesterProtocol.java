@@ -22,16 +22,16 @@ public class GlobalTesterProtocol implements SocketProtocol {
 	private static final byte[] NACK = Utils.toUnsignedByteArray(Iso7816.SW_6F00_UNKNOWN);
 
 	SimulatorProvider simProvider;
-	
+
 	public GlobalTesterProtocol(SimulatorProvider simProvider) {
 		this.simProvider = simProvider;
 	}
-	
+
 	@Override
 	public boolean handleConnectionExchange(InputStream inputStream, OutputStream outputStream) throws IOException {
 		BufferedReader in = new BufferedReader(new InputStreamReader(inputStream));
 		PrintStream out = new PrintStream(outputStream);
-		
+
 		// read APDU from socket
 		String apduLine = null;
 		try {
@@ -44,7 +44,7 @@ public class GlobalTesterProtocol implements SocketProtocol {
 			// connection closed by peer
 			return false;
 		}
-		
+
 		// parse hex APDU
 		byte[] apdu = null;
 		byte[] response = new byte[] { 0x6F, 0x23 };
@@ -58,11 +58,13 @@ public class GlobalTesterProtocol implements SocketProtocol {
 		}
 
 		// process the APDU, generate response
-		
+
 		Simulator sim = simProvider.getSimulator();
 		// if there is a simulator available, get the response
-		if (sim != null){
-			int clains = Utils.maskUnsignedShortToInt(Utils.concatenate(apdu[0], apdu[1]));
+		if (sim != null) {
+			int clains = 0;
+			if (apdu != null)
+				clains = Utils.maskUnsignedShortToInt(Utils.concatenate(apdu[0], apdu[1]));
 			switch (clains) {
 			case 0xFF00:
 				response = sim.cardPowerDown();
@@ -81,10 +83,11 @@ public class GlobalTesterProtocol implements SocketProtocol {
 				break;
 			default:
 				// all other (unknown) APDUs are forwarded to the
-				// simulator processingl
+				// simulator processing
 				response = sim.processCommand(apdu);
+				break;
 			}
-			
+
 		}
 
 		// encode response and return it

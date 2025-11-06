@@ -29,7 +29,7 @@
     <elements xsi:type="menu:HandledMenuItem" xmi:id="_Z6pskBkiEfCui9APGEThER" elementId="de.persosim.simulator.adapter.socket.ui.handledmenuitem.ConfigureCLVerifyA" label="Configure CL Verify A" command="_08upMKKSEfCgjvBtQSxwAw"/>
   </fragments>
   <fragments xsi:type="fragment:StringModelFragment" xmi:id="_g2YcUKjwEfCoFJTKVuUexw" featurename="children" parentElementId="de.persosim.driver.connector.ui.menu.readerType" positionInList="after:de.persosim.simulator.adapter.socket.ui.CLVerifyA">
-    <elements xsi:type="menu:HandledMenuItem" xmi:id="_6J2rsKjwEfCoFJTKVuUexw" elementId="de.persosim.simulator.adapter.socket.ui.ChameleonMini" label="Use Chameleon Mini" command="_1TlVwKjvEfCoFJTKVuUexw"/>
+    <elements xsi:type="menu:HandledMenuItem" xmi:id="_6J2rsKjwEfCoFJTKVuUexw" elementId="de.persosim.simulator.adapter.socket.ui.ChameleonMini" label="Use Chameleon Mini" type="Radio" command="_1TlVwKjvEfCoFJTKVuUexw"/>
   </fragments>
   <fragments xsi:type="fragment:StringModelFragment" xmi:id="_heWbQKjwEfCoFJTKVuUexw" featurename="children" parentElementId="de.persosim.driver.connector.ui.menu.readerType" positionInList="after:de.persosim.simulator.adapter.socket.ui.handledmenuitem.ConfigureCLVerifyA">
     <elements xsi:type="menu:HandledMenuItem" xmi:id="_YyIckKjxEfCoFJTKVuUexw" elementId="de.persosim.simulator.adapter.socket.ui.handledmenuitem.ConfigureChameleonMini" label="Configure Chameleon Mini" command="_8CgE0KjvEfCoFJTKVuUexw"/>
