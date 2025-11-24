@@ -51,7 +51,7 @@ public class VSmartCardProtocol implements SocketProtocol
 			BasicLogger.log("Received data (" + readBytes + "):" + HexString.encode(data), LogLevel.DEBUG, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.VSMARTCARD_TAG_ID));
 
 			if (data.length > 1) {
-				BasicLogger.log("Got APDU", LogLevel.INFO);
+				BasicLogger.log("Got APDU", LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.VSMARTCARD_TAG_ID));
 				byte[] responseApdu = SimulatorManager.getSim().processCommand(data);
 				send(responseApdu, os);
 			}

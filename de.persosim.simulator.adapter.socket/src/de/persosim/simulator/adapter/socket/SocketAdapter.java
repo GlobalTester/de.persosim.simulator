@@ -30,7 +30,7 @@ public class SocketAdapter implements Runnable
 	private int port;
 	private Thread simThread = null;
 	private boolean isRunning;
-	private ServerSocket server;
+	private ServerSocket serverSocket;
 	private Socket clientSocket;
 	private SocketProtocol protocol;
 
@@ -56,8 +56,7 @@ public class SocketAdapter implements Runnable
 	 * If the newly created Thread does not start execution within a small
 	 * timeout this method also returns false;
 	 *
-	 * @return true iff a new simulation Thread was created and successfully
-	 *         started
+	 * @return true if a new simulation Thread was created and successfully started
 	 */
 	public synchronized boolean start()
 	{
@@ -83,7 +82,8 @@ public class SocketAdapter implements Runnable
 				}
 			}
 			catch (InterruptedException e) {
-				e.printStackTrace();
+				BasicLogger.logException("Interrupted", e, LogLevel.ERROR, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
+				Thread.currentThread().interrupt();
 				break;
 			}
 		}
@@ -101,10 +101,10 @@ public class SocketAdapter implements Runnable
 		isRunning = false;
 
 		// stop listening for new connections
-		if (server != null) {
+		if (serverSocket != null) {
 			BasicLogger.log("Stopping Socket Adapter server socket", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
 			try {
-				server.close();
+				serverSocket.close();
 			}
 			catch (IOException e) {
 				CommandParser.showExceptionToUser(e);
@@ -129,6 +129,7 @@ public class SocketAdapter implements Runnable
 			}
 			catch (InterruptedException e) {
 				CommandParser.showExceptionToUser(e);
+				Thread.currentThread().interrupt();
 			}
 		}
 
@@ -140,7 +141,7 @@ public class SocketAdapter implements Runnable
 	{
 		// open ServerSocket
 		try {
-			server = new ServerSocket(port);
+			serverSocket = new ServerSocket(port);
 		}
 		catch (IOException e) {
 			CommandParser.showExceptionToUser(e);
@@ -150,13 +151,13 @@ public class SocketAdapter implements Runnable
 		// handle connections
 		isRunning = true;
 		while (isRunning) {
-			handleConnection(server);
+			handleConnection(serverSocket);
 		}
 
 		// close ServerSocket
-		if (server != null) {
+		if (serverSocket != null) {
 			try {
-				server.close();
+				serverSocket.close();
 			}
 			catch (IOException e) {
 				CommandParser.showExceptionToUser(e);
@@ -177,12 +178,12 @@ public class SocketAdapter implements Runnable
 			// nothing to do without ServerSocket
 			return;
 		}
-		BasicLogger.log("Waiting", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
+		BasicLogger.log("Waiting for a connection to server socket with port: " + server.getLocalPort(), LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
 
 		clientSocket = null;
 		try {
 			clientSocket = server.accept();
-			BasicLogger.log("Handling connection from server socket", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
+			BasicLogger.log("Handling connection to server socket with port: " + server.getLocalPort(), LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
 
 			boolean isHandlingCommands = true;
 			do {
@@ -206,7 +207,10 @@ public class SocketAdapter implements Runnable
 				}
 			}
 		}
-
 	}
 
+
+	public ServerSocket getServerSocket() {
+		return serverSocket;
+	}
 }

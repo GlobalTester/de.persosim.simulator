@@ -188,7 +188,7 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 	{
 		if (chameleonMiniSimulatorSocket == null || !chameleonMiniSimulatorSocket.isRunning()) {
 			chameleonMiniSimulatorSocket = new SocketAdapter(
-					Integer.parseInt(PersoSimPreferenceManager.getPreference(de.persosim.simulator.adapter.socket.ui.PreferenceConstants.CHAMELEON_MINI_PORT, ChameleonMiniProtocol.DEFAULT_PORT + "")),
+					Integer.parseInt(PersoSimPreferenceManager.getPreference(de.persosim.simulator.adapter.socket.ui.PreferenceConstants.CHAMELEON_MINI_PORT, SerialHandler.CHAMELEON_MINI_DEFAULT_PORT + "")),
 					new ChameleonMiniProtocol(Activator.plugin));
 			chameleonMiniSimulatorSocket.start();
 		}
@@ -199,7 +199,12 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 					new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
 			return;
 		}
-		chameleonMiniSerialHandler = new SerialHandler(comPort);
+
+		// what do we need?
+		//chameleonMiniSerialHandler = new SerialHandler(comPort, chameleonMiniSimulatorSocket.getServerSocket());
+		chameleonMiniSerialHandler = new SerialHandler(comPort, Activator.plugin.getSimulator());
+		//chameleonMiniSerialHandler = new SerialHandler(comPort, chameleonMiniSimulatorSocket.getServerSocket(), Activator.plugin.getSimulator());
+
 		chameleonMiniSerialHandler.open();
 	}
 
@@ -210,7 +215,7 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 			chameleonMiniSimulatorSocket = null;
 		}
 
-		if (chameleonMiniSerialHandler != null) {
+		if (chameleonMiniSerialHandler != null && chameleonMiniSerialHandler.isOpen()) {
 			chameleonMiniSerialHandler.close();
 			chameleonMiniSerialHandler = null;
 		}
