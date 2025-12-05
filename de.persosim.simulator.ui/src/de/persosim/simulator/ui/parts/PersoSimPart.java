@@ -46,13 +46,11 @@ import org.eclipse.swt.widgets.ScrollBar;
 import org.eclipse.swt.widgets.Table;
 import org.eclipse.swt.widgets.TableColumn;
 import org.eclipse.swt.widgets.TableItem;
-import org.eclipse.swt.widgets.Text;
 import org.globaltester.logging.BasicLogger;
 
 import de.persosim.simulator.log.LinkedListLogListener;
 import de.persosim.simulator.log.PersoSimLogEntry;
 import de.persosim.simulator.log.PersoSimLogFormatter;
-import de.persosim.simulator.ui.Activator;
 import de.persosim.simulator.ui.handlers.SelectPersoFromFileHandler;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
@@ -260,81 +258,6 @@ public class PersoSimPart
 					}
 					else {
 						lockAutoScroll();
-					}
-				}
-			}
-		});
-	}
-
-	private Text createConsoleIn()
-	{
-		Composite consoleArea = new Composite(loggingArea, SWT.NONE);
-		consoleArea.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
-		consoleArea.setLayout(new GridLayout(1, false));
-
-		final Text txtIn = new Text(consoleArea, SWT.BORDER);
-		txtIn.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
-		txtIn.setMessage("<Enter command here>");
-		txtIn.setToolTipText("Enter command here. Use array keys for command history.");
-
-		createConsoleInCommandHistory(txtIn);
-
-		txtIn.addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyReleased(KeyEvent e)
-			{
-				if ((e.character == SWT.CR) || (e.character == SWT.LF)) {
-					String line = txtIn.getText();
-					Activator.executeUserCommands(line, false); // No overlay
-					txtIn.setText("");
-				}
-			}
-		});
-
-		return txtIn;
-	}
-
-	private void createConsoleInCommandHistory(final Text txtIn)
-	{
-		// Command history buffer
-		java.util.List<String> commandHistory = new java.util.ArrayList<>();
-		int[] historyIndex = { -1 };
-
-		// Handle key events for history navigation
-		txtIn.addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e)
-			{
-				if (e.keyCode == SWT.ARROW_UP) {
-					if (commandHistory.isEmpty())
-						return;
-					if (historyIndex[0] < 0)
-						historyIndex[0] = commandHistory.size() - 1;
-					else if (historyIndex[0] > 0)
-						historyIndex[0]--;
-					txtIn.setText(commandHistory.get(historyIndex[0]));
-					txtIn.setSelection(txtIn.getText().length());
-				}
-				else if (e.keyCode == SWT.ARROW_DOWN) {
-					if (commandHistory.isEmpty())
-						return;
-					if (historyIndex[0] < commandHistory.size() - 1) {
-						historyIndex[0]++;
-						txtIn.setText(commandHistory.get(historyIndex[0]));
-						txtIn.setSelection(txtIn.getText().length());
-					}
-					else {
-						txtIn.setText("");
-						historyIndex[0] = -1;
-					}
-				}
-				else if (e.keyCode == SWT.CR) { // Enter pressed
-					String cmd = txtIn.getText().trim();
-					if (!cmd.isEmpty()) {
-						int commandCount = commandHistory.size();
-						if (commandCount == 0 || !cmd.equals(commandHistory.get(commandCount - 1)))
-							commandHistory.add(cmd);
-						historyIndex[0] = -1;
 					}
 				}
 			}
