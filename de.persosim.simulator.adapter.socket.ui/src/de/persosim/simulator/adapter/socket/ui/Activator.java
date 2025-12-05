@@ -17,7 +17,6 @@ import de.persosim.driver.connector.CommProvider;
 import de.persosim.driver.connector.IfdComm;
 import de.persosim.simulator.adapter.socket.SimulatorProvider;
 import de.persosim.simulator.adapter.socket.SocketAdapter;
-import de.persosim.simulator.adapter.socket.protocol.ChameleonMiniProtocol;
 import de.persosim.simulator.adapter.socket.protocol.VSmartCardProtocol;
 import de.persosim.simulator.adapter.socket.ui.chameleonmini.ChameleonMiniComm;
 import de.persosim.simulator.adapter.socket.ui.clverifya.CLVerifyAComm;
@@ -46,8 +45,6 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 	}
 
 	private static SocketAdapter vSmartCardSimulatorSocket;
-	private static SocketAdapter chameleonMiniSimulatorSocket;
-
 	private static SerialHandler chameleonMiniSerialHandler;
 
 	private ServiceTracker<Simulator, Simulator> serviceTracker;
@@ -186,13 +183,6 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 
 	public static void startChameleonMini()
 	{
-		if (chameleonMiniSimulatorSocket == null || !chameleonMiniSimulatorSocket.isRunning()) {
-			chameleonMiniSimulatorSocket = new SocketAdapter(
-					Integer.parseInt(PersoSimPreferenceManager.getPreference(de.persosim.simulator.adapter.socket.ui.PreferenceConstants.CHAMELEON_MINI_PORT, SerialHandler.CHAMELEON_MINI_DEFAULT_PORT + "")),
-					new ChameleonMiniProtocol(Activator.plugin));
-			chameleonMiniSimulatorSocket.start();
-		}
-
 		String comPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, null, true);
 		if (comPort == null) {
 			BasicLogger.log("COM port not found in preferences. Please configure Chameleon Mini Interface!", LogLevel.ERROR,
@@ -200,21 +190,13 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 			return;
 		}
 
-		// what do we need?
-		//chameleonMiniSerialHandler = new SerialHandler(comPort, chameleonMiniSimulatorSocket.getServerSocket());
 		chameleonMiniSerialHandler = new SerialHandler(comPort, Activator.plugin.getSimulator());
-		//chameleonMiniSerialHandler = new SerialHandler(comPort, chameleonMiniSimulatorSocket.getServerSocket(), Activator.plugin.getSimulator());
-
+		
 		chameleonMiniSerialHandler.open();
 	}
 
 	public static void stopChameleonMini()
 	{
-		if (chameleonMiniSimulatorSocket != null && chameleonMiniSimulatorSocket.isRunning()) {
-			chameleonMiniSimulatorSocket.stop();
-			chameleonMiniSimulatorSocket = null;
-		}
-
 		if (chameleonMiniSerialHandler != null && chameleonMiniSerialHandler.isOpen()) {
 			chameleonMiniSerialHandler.close();
 			chameleonMiniSerialHandler = null;
@@ -223,7 +205,7 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 
 	public static boolean isChameleonMiniRunning()
 	{
-		return (chameleonMiniSimulatorSocket != null && chameleonMiniSimulatorSocket.isRunning() && chameleonMiniSerialHandler != null && chameleonMiniSerialHandler.isOpen());
+		return chameleonMiniSerialHandler != null && chameleonMiniSerialHandler.isOpen();
 	}
 
 	@Override
