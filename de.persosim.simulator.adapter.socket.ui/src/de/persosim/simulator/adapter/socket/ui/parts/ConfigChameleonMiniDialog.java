@@ -27,7 +27,7 @@ public class ConfigChameleonMiniDialog extends Dialog
 {
 	private static final String DIALOG_NAME = "PersoSim - Configure Chameleon Mini";
 
-	private String comPort;
+	private String serialPort;
 
 	public ConfigChameleonMiniDialog(Shell parentShell)
 	{
@@ -70,10 +70,15 @@ public class ConfigChameleonMiniDialog extends Dialog
 		container.setLayout(layout);
 
 		SerialPort[] serialPorts = SerialPort.getCommPorts();
+		Object[] menuEntries = new Object[serialPorts.length + 1];
+		menuEntries[0] = org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT;
+		for (var i = 1; i <= serialPorts.length; i++) {
+			menuEntries[i] = serialPorts[i-1];
+		}
 
 		Label comPortLabel = new Label(container, SWT.NONE);
 		comPortLabel.setLayoutData(new GridData(SWT.BEGINNING, SWT.CENTER, false, false));
-		comPortLabel.setText("COM Port:");
+		comPortLabel.setText("Serial Port:");
 
 		final ComboViewer viewer = new ComboViewer(container, SWT.READ_ONLY);
 		viewer.setContentProvider(ArrayContentProvider.getInstance());
@@ -81,27 +86,30 @@ public class ConfigChameleonMiniDialog extends Dialog
 			@Override
 			public String getText(Object element)
 			{
-				return ((SerialPort) element).getSystemPortName();
+				if (element instanceof SerialPort) {
+					return ((SerialPort) element).getSystemPortName();
+				}
+				return element.toString();
 			}
 		});
 		viewer.getControl().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
 
-		viewer.setInput(serialPorts);
+		viewer.setInput(menuEntries);
 
-		comPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT);
-		if (comPort == null)
-			viewer.setSelection(StructuredSelection.EMPTY);
+		serialPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT);
+		if (serialPort == null || serialPort.equals(menuEntries[0]))
+			viewer.setSelection(new StructuredSelection(menuEntries[0]));
 		else {
 			SerialPort serialPortFound = null;
-			for (SerialPort serialPort : serialPorts) {
-				if (comPort.equals(serialPort.getSystemPortName())) {
-					serialPortFound = serialPort;
+			for (SerialPort s : serialPorts) {
+				if (serialPort.equals(s.getSystemPortName())) {
+					serialPortFound = s;
 				}
 			}
 			if (serialPortFound != null)
 				viewer.setSelection(new StructuredSelection(serialPortFound), true);
 			else {
-				BasicLogger.log("Chameleon Mini - COM Port '" + comPort + "' not available.", LogLevel.WARN, PersoSimLogTags.CHAMELEON_MINI);
+				BasicLogger.log("Chameleon Mini - Serial port '" + serialPort + "' not available.", LogLevel.WARN, PersoSimLogTags.CHAMELEON_MINI);
 			}
 		}
 
@@ -109,8 +117,10 @@ public class ConfigChameleonMiniDialog extends Dialog
 			IStructuredSelection selection = (IStructuredSelection) event.getSelection();
 			if (!selection.isEmpty()) {
 				Object firstElement = selection.getFirstElement();
-				if (firstElement instanceof SerialPort serialPort) {
-					comPort = serialPort.getSystemPortName();
+				if (firstElement instanceof SerialPort s) {
+					serialPort = s.getSystemPortName();
+				} else {
+					serialPort = firstElement.toString();
 				}
 			}
 		});
@@ -130,10 +140,10 @@ public class ConfigChameleonMiniDialog extends Dialog
 	protected void buttonPressed(int buttonId)
 	{
 		if (buttonId == IDialogConstants.OK_ID) {
-			if (comPort == null)
-				comPort = "";
-			PersoSimPreferenceManager.storePreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, comPort);
-			BasicLogger.log("Chameleon Mini - COM Port stored in preferences: '" + comPort + "'", LogLevel.DEBUG, PersoSimLogTags.CHAMELEON_MINI);
+			if (serialPort == null)
+				serialPort = "";
+			PersoSimPreferenceManager.storePreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, serialPort);
+			BasicLogger.log("Chameleon Mini - COM Port stored in preferences: '" + serialPort + "'", LogLevel.DEBUG, PersoSimLogTags.CHAMELEON_MINI);
 
 			// de.persosim.simulator.adapter.socket.ui.Activator.getDefault().mapConfiguration(); ???
 

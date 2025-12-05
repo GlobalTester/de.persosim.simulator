@@ -12,6 +12,8 @@ import org.osgi.framework.ServiceReference;
 import org.osgi.util.tracker.ServiceTracker;
 import org.osgi.util.tracker.ServiceTrackerCustomizer;
 
+import com.fazecast.jSerialComm.SerialPort;
+
 import de.persosim.driver.connector.CommManager;
 import de.persosim.driver.connector.CommProvider;
 import de.persosim.driver.connector.IfdComm;
@@ -184,10 +186,19 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 	public static void startChameleonMini()
 	{
 		String comPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, null, true);
-		if (comPort == null) {
-			BasicLogger.log("COM port not found in preferences. Please configure Chameleon Mini Interface!", LogLevel.ERROR,
+		if (comPort == null || comPort.equals(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT)) {
+			BasicLogger.log("Serial port not found in preferences. Trying to autodetect", LogLevel.INFO,
 					PersoSimLogTags.CHAMELEON_MINI);
-			return;
+			for (var currentPort : SerialPort.getCommPorts()) {
+				if (currentPort.getDescriptivePortName().contains("Chameleon")) {
+					comPort = currentPort.getSystemPortName();
+					break;
+				}
+			}
+			if (comPort == null || comPort.equals(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT)) {
+				BasicLogger.log("No port could be detected", LogLevel.WARN, PersoSimLogTags.CHAMELEON_MINI);
+				return;
+			}
 		}
 
 		chameleonMiniSerialHandler = new SerialHandler(comPort, Activator.plugin.getSimulator());
