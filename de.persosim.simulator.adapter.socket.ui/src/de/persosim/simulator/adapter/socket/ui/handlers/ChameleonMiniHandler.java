@@ -8,7 +8,6 @@ import org.eclipse.e4.ui.model.application.ui.menu.MMenuItem;
 import org.eclipse.e4.ui.workbench.modeling.EPartService;
 import org.globaltester.logging.BasicLogger;
 import org.globaltester.logging.tags.LogLevel;
-import org.globaltester.logging.tags.LogTag;
 
 import de.persosim.driver.connector.CommManager;
 import de.persosim.driver.connector.ui.parts.ReaderPart;
@@ -42,7 +41,7 @@ public class ChameleonMiniHandler
 	public void execute(MMenuItem menuItem)
 	{
 		boolean isSelected = menuItem.isSelected();
-		BasicLogger.log("Chameleon Mini interface menu entry selected: " + !isSelected, LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log("Chameleon Mini interface menu entry selected: " + !isSelected, LogLevel.INFO, PersoSimLogTags.CHAMELEON_MINI);
 		// ID of part as defined in fragment.e4xmi application model
 		MPart readerPart = partService.findPart("de.persosim.driver.connector.ui.parts.reader");
 		if (readerPart.getObject() instanceof ReaderPart mPart) {

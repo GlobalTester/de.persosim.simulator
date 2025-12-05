@@ -17,7 +17,6 @@ import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Shell;
 import org.globaltester.logging.BasicLogger;
 import org.globaltester.logging.tags.LogLevel;
-import org.globaltester.logging.tags.LogTag;
 
 import com.fazecast.jSerialComm.SerialPort;
 
@@ -33,14 +32,14 @@ public class ConfigChameleonMiniDialog extends Dialog
 	public ConfigChameleonMiniDialog(Shell parentShell)
 	{
 		super(parentShell);
-		BasicLogger.log(DIALOG_NAME + " dialog opened", LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log(DIALOG_NAME + " dialog opened", LogLevel.INFO, PersoSimLogTags.CHAMELEON_MINI);
 	}
 
 	@Override
 	protected void createButtonsForButtonBar(Composite parent)
 	{
 		Button button = createButton(parent, IDialogConstants.OK_ID, IDialogConstants.OK_LABEL, true);
-		button.addListener(SWT.Selection, e -> BasicLogger.log(DIALOG_NAME + " dialog closed", LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID)));
+		button.addListener(SWT.Selection, e -> BasicLogger.log(DIALOG_NAME + " dialog closed", LogLevel.INFO, PersoSimLogTags.CHAMELEON_MINI));
 	}
 
 	@Override
@@ -53,7 +52,7 @@ public class ConfigChameleonMiniDialog extends Dialog
 	protected void handleShellCloseEvent()
 	{
 		super.handleShellCloseEvent();
-		BasicLogger.log(DIALOG_NAME + " closed", LogLevel.INFO, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log(DIALOG_NAME + " closed", LogLevel.INFO, PersoSimLogTags.CHAMELEON_MINI);
 	}
 
 	@Override
@@ -102,7 +101,7 @@ public class ConfigChameleonMiniDialog extends Dialog
 			if (serialPortFound != null)
 				viewer.setSelection(new StructuredSelection(serialPortFound), true);
 			else {
-				BasicLogger.log("Chameleon Mini - COM Port '" + comPort + "' not available.", LogLevel.WARN, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+				BasicLogger.log("Chameleon Mini - COM Port '" + comPort + "' not available.", LogLevel.WARN, PersoSimLogTags.CHAMELEON_MINI);
 			}
 		}
 
@@ -134,7 +133,7 @@ public class ConfigChameleonMiniDialog extends Dialog
 			if (comPort == null)
 				comPort = "";
 			PersoSimPreferenceManager.storePreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, comPort);
-			BasicLogger.log("Chameleon Mini - COM Port stored in preferences: '" + comPort + "'", LogLevel.DEBUG, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+			BasicLogger.log("Chameleon Mini - COM Port stored in preferences: '" + comPort + "'", LogLevel.DEBUG, PersoSimLogTags.CHAMELEON_MINI);
 
 			// de.persosim.simulator.adapter.socket.ui.Activator.getDefault().mapConfiguration(); ???
 

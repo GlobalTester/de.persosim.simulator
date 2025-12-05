@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.globaltester.logging.BasicLogger;
 import org.globaltester.logging.tags.LogLevel;
-import org.globaltester.logging.tags.LogTag;
 
 import de.persosim.driver.connector.IfdComm;
 import de.persosim.driver.connector.pcsc.PcscListener;
@@ -17,14 +16,14 @@ public class ChameleonMiniComm implements IfdComm
 	@Override
 	public void stop()
 	{
-		BasicLogger.log("Chameleon Mini Comm stop", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log("Chameleon Mini Comm stop", LogLevel.TRACE, PersoSimLogTags.CHAMELEON_MINI);
 		Activator.stopChameleonMini();
 	}
 
 	@Override
 	public void start()
 	{
-		BasicLogger.log("Chameleon Mini Comm start", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log("Chameleon Mini Comm start", LogLevel.TRACE, PersoSimLogTags.CHAMELEON_MINI);
 		Activator.startChameleonMini();
 	}
 
@@ -37,7 +36,7 @@ public class ChameleonMiniComm implements IfdComm
 	@Override
 	public void reset()
 	{
-		BasicLogger.log("Chameleon Mini Comm reset", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log("Chameleon Mini Comm reset", LogLevel.TRACE, PersoSimLogTags.CHAMELEON_MINI);
 		if (Activator.isChameleonMiniRunning())
 			Activator.stopChameleonMini();
 		Activator.startChameleonMini();
@@ -47,7 +46,7 @@ public class ChameleonMiniComm implements IfdComm
 	public boolean isRunning()
 	{
 		boolean isRunning = Activator.isChameleonMiniRunning();
-		BasicLogger.log("Chameleon Mini Comm is running: " + isRunning, LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID));
+		BasicLogger.log("Chameleon Mini Comm is running: " + isRunning, LogLevel.TRACE, PersoSimLogTags.CHAMELEON_MINI);
 		return isRunning;
 	}
 

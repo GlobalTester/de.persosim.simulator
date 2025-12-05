@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.globaltester.logging.BasicLogger;
+import org.globaltester.logging.tags.LogTag;
+
 public final class PersoSimLogTags
 {
 	public static final String SYSTEM_TAG_ID = "System";
@@ -16,6 +19,8 @@ public final class PersoSimLogTags
 	public static final String CHAMELEON_MINI_TAG_ID = "Chameleon Mini";
 	public static final String COMMAND_PROCESSOR_TAG_ID = "Cmd Processor";
 	public static final String PROTOCOL_TAG_ID = "Protocol";
+	
+	public static final LogTag CHAMELEON_MINI = new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.CHAMELEON_MINI_TAG_ID);
 
 	private static final List<String> TAGS;
 
