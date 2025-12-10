@@ -15,6 +15,7 @@ import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Shell;
+import org.globaltester.chameleonmini.PreferenceConstants;
 import org.globaltester.logging.BasicLogger;
 import org.globaltester.logging.tags.LogLevel;
 
@@ -28,6 +29,7 @@ public class ConfigChameleonMiniDialog extends Dialog
 	private static final String DIALOG_NAME = "PersoSim - Configure Chameleon Mini";
 
 	private String serialPort;
+	private String ats;
 
 	public ConfigChameleonMiniDialog(Shell parentShell)
 	{
@@ -70,15 +72,15 @@ public class ConfigChameleonMiniDialog extends Dialog
 		container.setLayout(layout);
 
 		SerialPort[] serialPorts = SerialPort.getCommPorts();
-		Object[] menuEntries = new Object[serialPorts.length + 1];
-		menuEntries[0] = org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT;
+		Object[] serialPortMenuEntries = new Object[serialPorts.length + 1];
+		serialPortMenuEntries[0] = org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT;
 		for (var i = 1; i <= serialPorts.length; i++) {
-			menuEntries[i] = serialPorts[i-1];
+			serialPortMenuEntries[i] = serialPorts[i-1];
 		}
 
-		Label comPortLabel = new Label(container, SWT.NONE);
-		comPortLabel.setLayoutData(new GridData(SWT.BEGINNING, SWT.CENTER, false, false));
-		comPortLabel.setText("Serial Port:");
+		Label serialPortLabel = new Label(container, SWT.NONE);
+		serialPortLabel.setLayoutData(new GridData(SWT.BEGINNING, SWT.CENTER, false, false));
+		serialPortLabel.setText("Serial Port:");
 
 		final ComboViewer viewer = new ComboViewer(container, SWT.READ_ONLY);
 		viewer.setContentProvider(ArrayContentProvider.getInstance());
@@ -94,11 +96,11 @@ public class ConfigChameleonMiniDialog extends Dialog
 		});
 		viewer.getControl().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
 
-		viewer.setInput(menuEntries);
+		viewer.setInput(serialPortMenuEntries);
 
-		serialPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT);
-		if (serialPort == null || serialPort.equals(menuEntries[0]))
-			viewer.setSelection(new StructuredSelection(menuEntries[0]));
+		serialPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_SERIAL_PORT);
+		if (serialPort == null || serialPort.equals(serialPortMenuEntries[0]))
+			viewer.setSelection(new StructuredSelection(serialPortMenuEntries[0]));
 		else {
 			SerialPort serialPortFound = null;
 			for (SerialPort s : serialPorts) {
@@ -125,6 +127,37 @@ public class ConfigChameleonMiniDialog extends Dialog
 			}
 		});
 
+		Label atsLabel = new Label(container, SWT.NONE);
+		atsLabel.setLayoutData(new GridData(SWT.BEGINNING, SWT.CENTER, false, false));
+		atsLabel.setText("ATS:");
+
+		final ComboViewer atsViewer = new ComboViewer(container, SWT.READ_ONLY);
+		atsViewer.setContentProvider(ArrayContentProvider.getInstance());
+		atsViewer.setLabelProvider(new LabelProvider() {
+			@Override
+			public String getText(Object element)
+			{
+				return PreferenceConstants.CHAMELEON_MINI_PREDEFINED_ATS_DESCRIPTIONS.get(element.toString());
+			}
+		});
+		atsViewer.getControl().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
+
+		atsViewer.setInput(PreferenceConstants.CHAMELEON_MINI_PREDEFINED_ATS.toArray());
+
+		ats = PersoSimPreferenceManager.getPreference(PreferenceConstants.CHAMELEON_MINI_ATS);
+		if (ats == null)
+			atsViewer.setSelection(new StructuredSelection(PreferenceConstants.CHAMELEON_MINI_PREDEFINED_ATS.get(0)));
+		else
+			atsViewer.setSelection(new StructuredSelection(ats));
+		
+		atsViewer.addSelectionChangedListener(event -> {
+			IStructuredSelection selection = (IStructuredSelection) event.getSelection();
+			if (!selection.isEmpty()) {
+				Object firstElement = selection.getFirstElement();
+				ats = firstElement.toString();
+			}
+		});
+
 		return container;
 	}
 
@@ -141,12 +174,11 @@ public class ConfigChameleonMiniDialog extends Dialog
 	{
 		if (buttonId == IDialogConstants.OK_ID) {
 			if (serialPort == null)
-				serialPort = "";
-			PersoSimPreferenceManager.storePreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, serialPort);
-			BasicLogger.log("Chameleon Mini - COM Port stored in preferences: '" + serialPort + "'", LogLevel.DEBUG, PersoSimLogTags.CHAMELEON_MINI);
-
-			// de.persosim.simulator.adapter.socket.ui.Activator.getDefault().mapConfiguration(); ???
-
+				serialPort = PreferenceConstants.CHAMELEON_MINI_AUTODETECT;
+			PersoSimPreferenceManager.storePreference(PreferenceConstants.CHAMELEON_MINI_SERIAL_PORT, serialPort);
+			if (ats == null)
+				ats = PreferenceConstants.CHAMELEON_MINI_PREDEFINED_ATS.get(0);
+			PersoSimPreferenceManager.storePreference(PreferenceConstants.CHAMELEON_MINI_ATS, ats);
 			okPressed(); // close dialog
 		}
 	}

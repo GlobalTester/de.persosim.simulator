@@ -1,5 +1,7 @@
 package de.persosim.simulator.adapter.socket.ui;
 
+import java.util.Arrays;
+
 import org.globaltester.chameleonmini.serial.SerialHandler;
 import org.globaltester.clverify.SimulatorClVerifyConnector;
 import org.globaltester.logging.BasicLogger;
@@ -185,24 +187,27 @@ public class Activator implements BundleActivator, SimulatorProvider, CommProvid
 
 	public static void startChameleonMini()
 	{
-		String comPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_COM_PORT, null, true);
-		if (comPort == null || comPort.equals(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT)) {
-			BasicLogger.log("Serial port not found in preferences. Trying to autodetect", LogLevel.INFO,
+		String serialPort = PersoSimPreferenceManager.getPreference(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_SERIAL_PORT, null, true);
+		var foundSerialPort = serialPort;
+		if (serialPort == null
+				|| !Arrays.asList(SerialPort.getCommPorts()).stream().anyMatch(c -> c.getSystemPortName().equals(foundSerialPort))
+				|| serialPort.equals(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT)) {
+			BasicLogger.log("Serial port not found in preferences or not valid. Trying to autodetect", LogLevel.INFO,
 					PersoSimLogTags.CHAMELEON_MINI);
 			for (var currentPort : SerialPort.getCommPorts()) {
 				if (currentPort.getDescriptivePortName().contains("Chameleon")) {
-					comPort = currentPort.getSystemPortName();
+					serialPort = currentPort.getSystemPortName();
 					break;
 				}
 			}
-			if (comPort == null || comPort.equals(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT)) {
+			if (serialPort == null || serialPort.equals(org.globaltester.chameleonmini.PreferenceConstants.CHAMELEON_MINI_AUTODETECT)) {
 				BasicLogger.log("No port could be detected", LogLevel.WARN, PersoSimLogTags.CHAMELEON_MINI);
 				return;
+			} else {
+				BasicLogger.log("Using port " + serialPort, LogLevel.INFO, PersoSimLogTags.CHAMELEON_MINI);
 			}
 		}
-
-		chameleonMiniSerialHandler = new SerialHandler(comPort, Activator.plugin.getSimulator());
-		
+		chameleonMiniSerialHandler = new SerialHandler(serialPort, Activator.plugin.getSimulator());
 		chameleonMiniSerialHandler.open();
 	}
 
