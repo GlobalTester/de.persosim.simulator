@@ -42,10 +42,11 @@ public class Activator implements BundleActivator, SimulatorProvider
 	public void start(final BundleContext bundleContext) throws Exception
 	{
 		PersoSimPreferenceManager.setPreferenceAccessorIfNotAvailable(new EclipsePreferenceAccessor());
+		de.persosim.simulator.Activator.getDefault(); // switch logging to logging tab in gui
 		BasicLogger.log("START Activator Adapter Socket", LogLevel.TRACE, new LogTag(BasicLogger.LOG_TAG_TAG_ID, PersoSimLogTags.SYSTEM_TAG_ID));
 		Activator.context = bundleContext;
 		gtSimulatorSocket = new SocketAdapter(GT_SIM_PORT, new GlobalTesterProtocol(this));
-		serviceTracker = new ServiceTracker<Simulator, Simulator>(bundleContext, Simulator.class.getName(), new ServiceTrackerCustomizer<Simulator, Simulator>() {
+		serviceTracker = new ServiceTracker<>(bundleContext, Simulator.class.getName(), new ServiceTrackerCustomizer<Simulator, Simulator>() {
 
 			@Override
 			public Simulator addingService(ServiceReference<Simulator> reference)

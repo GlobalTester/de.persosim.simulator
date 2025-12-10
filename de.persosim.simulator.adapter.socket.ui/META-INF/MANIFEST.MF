@@ -6,7 +6,7 @@ Bundle-Version: 1.5.0.qualifier
 Require-Bundle: org.eclipse.osgi,
  org.globaltester.logging,
  de.persosim.simulator,
- de.persosim.simulator.basics, 
+ de.persosim.simulator.basics,
  org.eclipse.swt,
  org.eclipse.e4.ui.workbench,
  org.eclipse.e4.core.di.annotations,
@@ -17,7 +17,11 @@ Require-Bundle: org.eclipse.osgi,
  org.globaltester.simulator,
  de.persosim.simulator.adapter.socket,
  org.eclipse.jface,
- de.persosim.lib.qrcodegen
+ de.persosim.lib.qrcodegen,
+ org.globaltester.clverify,
+ org.eclipse.ui,
+ com.fazecast.jSerialComm,
+ org.globaltester.chameleonmini
 Bundle-Vendor: secunet Security Networks AG
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-ActivationPolicy: lazy

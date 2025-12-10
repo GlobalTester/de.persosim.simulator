@@ -1,13 +1,9 @@
 package de.persosim.simulator.soap;
 
 import org.globaltester.control.soap.SoapControlEndpointManager;
-import org.globaltester.logging.BasicLogger;
-import org.globaltester.logging.tags.LogLevel;
-import org.globaltester.logging.tags.LogTag;
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 
-import de.persosim.simulator.log.PersoSimLogTags;
 import de.persosim.simulator.preferences.EclipsePreferenceAccessor;
 import de.persosim.simulator.preferences.PersoSimPreferenceManager;
 

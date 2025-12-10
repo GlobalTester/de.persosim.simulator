@@ -10,3 +10,4 @@ Require-Bundle: org.junit,
  de.persosim.simulator.adapter.socket
 Bundle-Vendor: secunet Security Networks AG
 Automatic-Module-Name: de.persosim.remoteifd.test
+Import-Package: org.globaltester.chameleonmini.serial
