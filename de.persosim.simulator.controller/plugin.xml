@@ -5,7 +5,6 @@
         id="PersoSimControllerExt"
         point="org.eclipse.core.runtime.applications">
     <application
-          id="de.persosim.simulator.controller"
           cardinality="singleton-global"
           visible="true"
           thread="main">
