@@ -31,6 +31,8 @@ public class ConfigChameleonMiniDialog extends Dialog
 	private String serialPort;
 	private String ats;
 
+	private boolean wtxAfterIblock;
+
 	public ConfigChameleonMiniDialog(Shell parentShell)
 	{
 		super(parentShell);
@@ -157,6 +159,33 @@ public class ConfigChameleonMiniDialog extends Dialog
 				ats = firstElement.toString();
 			}
 		});
+		
+
+		GridData gdCheckbox = new GridData(GridData.FILL, GridData.FILL, true, false);
+		gdCheckbox.horizontalSpan = 2;
+		
+		Label workarounds = new Label(container, SWT.NONE);
+		workarounds.setText("Workarounds (use with caution, not useful for every reader)");
+		workarounds.setLayoutData(gdCheckbox);
+		
+		Button checkboxWtxAfterIblock = new Button(container, SWT.CHECK);
+		checkboxWtxAfterIblock.setText("Send WTX request after every I-block");
+		checkboxWtxAfterIblock.setLayoutData(gdCheckbox);
+
+		wtxAfterIblock = Boolean.parseBoolean(PersoSimPreferenceManager.getPreference(PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_IBLOCK, PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_IBLOCK_DEFAULT));
+		
+		checkboxWtxAfterIblock.setSelection(wtxAfterIblock);
+		checkboxWtxAfterIblock.addListener(SWT.Selection, e -> wtxAfterIblock = checkboxWtxAfterIblock.getSelection());
+		
+		Button checkboxWtxAfterNak = new Button(container, SWT.CHECK);
+		checkboxWtxAfterNak.setText("Send WTX request after every R-block with a set NAK-bit");
+		checkboxWtxAfterIblock.setLayoutData(gdCheckbox);
+
+		wtxAfterIblock = Boolean.parseBoolean(PersoSimPreferenceManager.getPreference(PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK, PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK_DEFAULT));
+		
+		checkboxWtxAfterNak.setSelection(wtxAfterIblock);
+		checkboxWtxAfterNak.addListener(SWT.Selection, e -> wtxAfterIblock = checkboxWtxAfterNak.getSelection());
+
 
 		return container;
 	}
