@@ -32,6 +32,7 @@ public class ConfigChameleonMiniDialog extends Dialog
 	private String ats;
 
 	private boolean wtxAfterIblock;
+	private boolean wtxAfterNak;
 
 	public ConfigChameleonMiniDialog(Shell parentShell)
 	{
@@ -181,10 +182,10 @@ public class ConfigChameleonMiniDialog extends Dialog
 		checkboxWtxAfterNak.setText("Send WTX request after every R-block with a set NAK-bit");
 		checkboxWtxAfterIblock.setLayoutData(gdCheckbox);
 
-		wtxAfterIblock = Boolean.parseBoolean(PersoSimPreferenceManager.getPreference(PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK, PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK_DEFAULT));
+		wtxAfterNak = Boolean.parseBoolean(PersoSimPreferenceManager.getPreference(PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK, PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK_DEFAULT));
 		
-		checkboxWtxAfterNak.setSelection(wtxAfterIblock);
-		checkboxWtxAfterNak.addListener(SWT.Selection, e -> wtxAfterIblock = checkboxWtxAfterNak.getSelection());
+		checkboxWtxAfterNak.setSelection(wtxAfterNak);
+		checkboxWtxAfterNak.addListener(SWT.Selection, e -> wtxAfterNak = checkboxWtxAfterNak.getSelection());
 
 
 		return container;
@@ -208,6 +209,8 @@ public class ConfigChameleonMiniDialog extends Dialog
 			if (ats == null)
 				ats = PreferenceConstants.CHAMELEON_MINI_PREDEFINED_ATS.get(0);
 			PersoSimPreferenceManager.storePreference(PreferenceConstants.CHAMELEON_MINI_ATS, ats);
+			PersoSimPreferenceManager.storePreference(PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_IBLOCK, Boolean.toString(wtxAfterIblock));
+			PersoSimPreferenceManager.storePreference(PreferenceConstants.CHAMELEON_MINI_WORKAROUND_WTX_AFTER_NAK, Boolean.toString(wtxAfterNak));
 			okPressed(); // close dialog
 		}
 	}
