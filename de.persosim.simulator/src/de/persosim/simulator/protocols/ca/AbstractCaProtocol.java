@@ -659,6 +659,10 @@ public abstract class AbstractCaProtocol extends AbstractProtocolStateMachine im
 	{
 		return 2;
 	}
+	
+	protected boolean isCaInfoNeededInPublicSecInfos() {
+		return true;
+	}
 
 	@Override
 	public Collection<TlvDataObject> getSecInfos(SecInfoPublicity publicity, MasterFile mf)
@@ -721,7 +725,10 @@ public abstract class AbstractCaProtocol extends AbstractProtocolStateMachine im
 								privilegedSecInfos.add(caInfo);
 							}
 							else {
-								secInfos.add(caInfo);
+								if (publicity == SecInfoPublicity.PUBLIC && isCaInfoNeededInPublicSecInfos()) {
+									secInfos.add(caInfo);
+									
+								}
 							}
 						}
 					}
