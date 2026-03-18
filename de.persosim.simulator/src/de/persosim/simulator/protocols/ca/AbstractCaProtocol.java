@@ -725,7 +725,7 @@ public abstract class AbstractCaProtocol extends AbstractProtocolStateMachine im
 								privilegedSecInfos.add(caInfo);
 							}
 							else {
-								if (publicity == SecInfoPublicity.PUBLIC && isCaInfoNeededInPublicSecInfos()) {
+								if ((publicity == SecInfoPublicity.PUBLIC && isCaInfoNeededInPublicSecInfos()) || publicity != SecInfoPublicity.PUBLIC) {
 									secInfos.add(caInfo);
 									
 								}
