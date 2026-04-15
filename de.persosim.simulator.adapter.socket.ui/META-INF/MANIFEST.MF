@@ -19,9 +19,7 @@ Require-Bundle: org.eclipse.osgi,
  org.eclipse.jface,
  de.persosim.lib.qrcodegen,
  org.globaltester.clverify,
- org.eclipse.ui,
- com.fazecast.jSerialComm,
- org.globaltester.chameleonmini
+ org.eclipse.ui
 Bundle-Vendor: secunet Security Networks AG
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-ActivationPolicy: lazy
