@@ -271,6 +271,58 @@ public abstract class Utils {
 	}
 
 	/**
+	 * Removes leading zero bytes from the beginning of the given byte array in place.
+	 * Only the first {@code numBytes} bytes are considered.
+	 *
+	 * <p>
+	 * If the first byte in the checked range is non-zero, the array is unchanged
+	 * and the method returns {@code numBytes}. If all checked bytes are zero,
+	 * the method returns {@code 0}. Otherwise, the non‑zero bytes are shifted
+	 * to the front within the checked range.
+	 * </p>
+	 *
+	 * @param input
+	 *            the byte array to process
+	 * @param numBytes
+	 *            the number of leading bytes of the array to inspect
+	 * @return the (new) length after leading zero bytes have been removed, or 0 if all checked bytes are zero
+	 */
+	public static short removeLeadingZeroBytesInPlace(byte[] input, short numBytes)
+	{
+		if (input == null || input.length == 0) {
+			return 0;
+		}
+
+		// Limit numBytes to the valid range
+		short len = (short) Math.min(input.length, Short.toUnsignedInt(numBytes));
+
+		// Only shift if the first byte to check is zero
+		if (input[0] != 0) {
+			return len; // no leading zero, nothing to do
+		}
+
+		// Find the first non-zero byte within the first 'len' bytes
+		short start = 0;
+		while (start < len && input[start] == 0) {
+			start++;
+		}
+
+		if (start >= len) {
+			return 0; // all checked bytes are zero
+		}
+
+		// Shift the non-zero part to the front (within the first 'len' bytes)
+		int i = 0;
+		while (i < len - start) {
+			input[i] = input[i + start];
+			i++;
+		}
+
+		// Return the (new) length (within the first 'len' bytes)
+		return (short) (len - start);
+	}
+
+	/**
 	 * Returns the given input padded with either leading or trailing zeroes.
 	 * Padding is only performed if necessary, i.e. input length < wanted
 	 * length. In this case a new object of wanted length containing input data
