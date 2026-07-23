@@ -1046,7 +1046,7 @@ public abstract class Mrz {
 	}
 	
 	public static String extractDocNo(String mrz, DocumentFormat docFormat){
-		return mrz.substring(docFormat.getOffsetDocNo(), docFormat.getOffsetDocNoEnd());
+		return mrz.substring(docFormat.getOffsetDocNo(), docFormat.getOffsetDocNoEnd()).replaceAll("<", "");
 	}
 	
 	public static String extractDocNoCd(String mrz, DocumentFormat docFormat){
