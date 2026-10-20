@@ -1,7 +1,5 @@
 package de.persosim.simulator.documents;
 
-import de.persosim.simulator.documents.Mrz.DocumentFormat;
-
 /**
  * @author slutters
  *
