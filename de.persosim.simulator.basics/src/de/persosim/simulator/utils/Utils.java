@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.TimeZone;
 
 import org.globaltester.logging.BasicLogger;
 import org.globaltester.logging.tags.LogLevel;
@@ -558,11 +559,12 @@ public abstract class Utils {
 	/**
 	 * This method encodes a {@link Date} object to a byte[] representation.
 	 * The resulting byte[] encodes a single digit out of YYMMDD with every byte.
+	 * The date is interpreted in GMT, matching the decoding of certificate dates.
 	 * @param date the {@link Date} object to encode
 	 * @return the {@link Date} object encoded as byte[]
 	 */
 	public static byte[] encodeDate(Date date) {
-		Calendar calendar = Calendar.getInstance();
+		Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("GMT"));
 		calendar.setTime(date);
 
 		int year = calendar.get(Calendar.YEAR);
